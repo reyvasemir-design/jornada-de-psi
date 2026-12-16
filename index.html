@@ -1,1079 +1,525 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SOCCEUS Psicología · Un espacio donde el aprendizaje se construye en comunidad." />
-  <title>SOCCEUS · Psicología</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Jornada de Psicología · Publicable &amp; Plan de Actividades | SOCCEUS</title>
+  <meta
+    name="description"
+    content="Portal estudiantil de la Jornada de Psicología y el diario Publicable (1ª a 7ª edición): artículos por edición y sección, inscripciones, galería, videos y equipo colaborador."
+  />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ========== 1. VARIABLES GLOBALES ========== */
-    :root {
-      --bg-principal: #FFFFFF;
-      --bg-secundario: #F8FAFC;
-      --texto-oscuro: #0F172A;
-      --texto-medio: #334155;
-      --texto-claro: #64748B;
-      --menta: #10B981;
-      --coral: #F43F5E;
-      --borde-sutil: rgba(15, 23, 42, 0.08);
-      --sombra-suave: 0 10px 30px rgba(15, 23, 42, 0.05);
-      --sombra-fuerte: 0 25px 60px rgba(15, 23, 42, 0.12);
-      --radio: 28px;
-    }
-
-    /* ========== 2. RESET Y BASE ========== */
-    * { 
-      margin: 0; 
-      padding: 0; 
-      box-sizing: border-box; 
-    }
-    
-    html { 
-      scroll-behavior: smooth; 
-    }
-
-    body {
-      background-color: var(--bg-principal);
-      color: var(--texto-medio);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Accesibilidad: Respeta preferencia de reducir movimiento */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    /* ========== 3. UTILIDADES Y ACCESIBILIDAD ========== */
-    .sr-only {
-      position: absolute;
-      width: 1px; height: 1px;
-      padding: 0; margin: -1px;
-      overflow: hidden;
-      clip: rect(0,0,0,0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--texto-oscuro);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 0 0 8px 0;
-      z-index: 1000;
-      text-decoration: none;
-      font-weight: 700;
-    }
-    
-    .skip-link:focus { 
-      left: 0; 
-    }
-
-    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
-      outline: 2px solid var(--menta);
-      outline-offset: 3px;
-    }
-
-    /* ========== 4. ANIMACIONES ========== */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes slideDownNav {
-      from { opacity: 0; transform: translateY(-100%); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pulseGlow {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.1); }
-      100% { box-shadow: 0 0 20px 6px rgba(16, 185, 129, 0.15); }
-    }
-    @keyframes floatCard { 
-      0% { transform: translateY(0); } 
-      100% { transform: translateY(-12px); } 
-    }
-    @keyframes pulseComillas { 
-      0% { opacity: 0.3; transform: scale(1); } 
-      100% { opacity: 0.6; transform: scale(1.05); } 
-    }
-    @keyframes shimmerLine { 
-      0% { transform: scaleX(0); opacity: 0; } 
-      50% { transform: scaleX(1); opacity: 0.8; } 
-      100% { transform: scaleX(0); opacity: 0; } 
-    }
-    @keyframes blink { 
-      0%, 100% { opacity: 1; } 
-      50% { opacity: 0; } 
-    }
-    @keyframes floatEmoji { 
-      0% { transform: translateY(0); } 
-      100% { transform: translateY(-10px); } 
-    }
-    /* Nuevas Animaciones */
-    @keyframes rotateStar {
-      0% { transform: rotate(10deg) scale(1); }
-      50% { transform: rotate(25deg) scale(1.1); }
-      100% { transform: rotate(10deg) scale(1); }
-    }
-
-    /* Clases de revelado por scroll */
-    .reveal { 
-      opacity: 0; 
-      transform: translateY(40px); 
-      transition: opacity 0.8s ease, transform 0.8s ease; 
-    }
-    .reveal.visible { 
-      opacity: 1; 
-      transform: translateY(0); 
-    }
-    .reveal-scale { 
-      opacity: 0; 
-      transform: scale(0.92); 
-      transition: opacity 0.8s ease, transform 0.8s ease; 
-    }
-    .reveal-scale.visible { 
-      opacity: 1; 
-      transform: scale(1); 
-    }
-    
-    /* Nuevas clases de revelado lateral */
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-50px);
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-    .reveal-left.visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    
-    .reveal-right {
-      opacity: 0;
-      transform: translateX(50px);
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-    .reveal-right.visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .no-js .reveal, .no-js .reveal-scale, .no-js .reveal-left, .no-js .reveal-right { 
-      opacity: 1; 
-      transform: none; 
-    }
-
-    /* ========== 5. LAYOUT PRINCIPAL ========== */
-    #three-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at center, #FFFFFF 0%, #F1F5F9 100%);
-    }
-    #three-canvas canvas { display: block; }
-    
-    .main-wrap { 
-      position: relative; 
-      z-index: 2; 
-    }
-
-    /* ========== 6. NAVEGACIÓN ========== */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding: 12px 5vw;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--borde-sutil);
-      transition: all 0.3s;
-      animation: slideDownNav 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    
-    nav.scrolled {
-      background: rgba(255, 255, 255, 0.98);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    }
-    
-    .logo {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--texto-oscuro);
-      letter-spacing: -0.5px;
-      text-decoration: none;
-    }
-    .logo span { font-weight: 400; color: var(--texto-claro); }
-    .logo .punto { color: var(--coral); font-weight: 900; margin: 0 4px; }
-    
-    nav ul { display: flex; gap: 28px; align-items: center; list-style: none; }
-    nav ul li a {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--texto-claro);
-      transition: 0.2s;
-      position: relative;
-      text-decoration: none;
-    }
-    nav ul li a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px; left: 0;
-      width: 0; height: 2px;
-      background: var(--menta);
-      transition: 0.3s;
-    }
-    nav ul li a:hover::after, nav ul li a:focus-visible::after { width: 100%; }
-    nav ul li a:hover, nav ul li a:focus-visible { color: var(--texto-oscuro); }
-    
-    .btn-ig {
-      background: var(--menta);
-      color: var(--bg-principal) !important;
-      padding: 8px 22px;
-      border-radius: 30px;
-      font-weight: 700;
-      font-size: 13px;
-      transition: 0.25s;
-    }
-    .btn-ig:hover { 
-      transform: translateY(-2px) scale(1.04); 
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3); 
-      background: var(--texto-oscuro); 
-    }
-    .btn-ig::after { display: none; }
-
-    /* ========== 7. COMPONENTES: BOTONES ========== */
-    .btn-primary {
-      background: var(--coral);
-      color: var(--bg-principal);
-      padding: 14px 38px;
-      border-radius: 40px;
-      font-weight: 700;
-      font-size: 16px;
-      transition: 0.3s;
-      box-shadow: 0 10px 30px rgba(244, 63, 94, 0.25);
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .btn-primary:hover, .btn-primary:focus-visible {
-      transform: translateY(-4px) scale(1.04);
-      box-shadow: 0 16px 40px rgba(244, 63, 94, 0.4);
-      background: #e11d48;
-    }
-    
-    .btn-secondary {
-      background: var(--bg-principal);
-      border: 1px solid var(--borde-sutil);
-      color: var(--texto-oscuro);
-      padding: 14px 38px;
-      border-radius: 40px;
-      font-weight: 600;
-      font-size: 16px;
-      transition: 0.3s;
-      text-decoration: none;
-      box-shadow: var(--sombra-suave);
-      display: inline-block;
-    }
-    .btn-secondary:hover, .btn-secondary:focus-visible {
-      background: var(--bg-secundario);
-      border-color: rgba(15, 23, 42, 0.15);
-      transform: translateY(-4px) scale(1.02);
-    }
-
-    /* NUEVO BOTON PARA EL PDF */
-    .btn-pdf {
-      background: var(--menta);
-      color: var(--bg-principal);
-      padding: 14px 38px;
-      border-radius: 40px;
-      font-weight: 700;
-      font-size: 16px;
-      transition: 0.3s;
-      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.25);
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .btn-pdf:hover, .btn-pdf:focus-visible {
-      transform: translateY(-4px) scale(1.04);
-      box-shadow: 0 16px 40px rgba(16, 185, 129, 0.4);
-      background: #059669; /* Verde menta un poco más oscuro */
-    }
-
-    /* ========== 8. SECCIÓN: HERO ========== */
-    .hero {
-      min-height: 80vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 40px 5vw 50px;
-      position: relative;
-    }
-    .hero .badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.1);
-      color: #059669;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 18px;
-      border-radius: 30px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-      border: 1px solid rgba(16, 185, 129, 0.2);
-      opacity: 0;
-      animation: fadeInUp 0.8s ease forwards 0.2s, pulseGlow 2.5s infinite alternate 1s;
-    }
-    .hero h1 {
-      font-size: clamp(44px, 10vw, 72px);
-      font-weight: 900;
-      line-height: 1.02;
-      letter-spacing: -2px;
-      color: var(--texto-oscuro);
-      opacity: 0;
-      animation: fadeInUp 0.8s ease forwards 0.4s;
-    }
-    .hero h1 .highlight {
-      background: linear-gradient(135deg, var(--menta) 0%, var(--coral) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero .sub-hero {
-      max-width: 520px;
-      font-size: 17px;
-      margin: 12px 0 36px;
-      line-height: 1.8;
-      opacity: 0;
-      animation: fadeInUp 0.8s ease forwards 0.6s;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      justify-content: center;
-      opacity: 0;
-      animation: fadeInUp 0.8s ease forwards 0.8s;
-    }
-
-    /* ========== 9. SECCIÓN: FRASE ========== */
-    .frase-fullscreen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 60px 5vw;
-    }
-    .frase-contenedor {
-      max-width: 880px;
-      width: 100%;
-      text-align: center;
-      padding: 40px 30px;
-      border-radius: 40px;
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      box-shadow: var(--sombra-fuerte);
-      animation: floatCard 8s infinite alternate ease-in-out;
-    }
-    .frase-contenedor .comillas {
-      font-size: 80px;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      color: var(--menta);
-      opacity: 0.5;
-      line-height: 0.7;
-      margin-bottom: -10px;
-      letter-spacing: -4px;
-      animation: pulseComillas 3s infinite alternate;
-    }
-    .frase-texto {
-      font-size: clamp(20px, 2.8vw, 34px);
-      font-weight: 300;
-      line-height: 1.6;
-      color: var(--texto-oscuro);
-      letter-spacing: 0.3px;
-      margin: 16px 0 24px;
-    }
-    .frase-texto .word {
-      display: inline-block;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-      margin-right: 0.28em;
-    }
-    .frase-texto .word.visible { 
-      opacity: 1; 
-      transform: translateY(0); 
-    }
-    .frase-texto .word strong { 
-      color: #059669; 
-      font-weight: 600; 
-      position: relative; 
-    }
-    .frase-texto .word strong::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 100%; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--menta), transparent);
-      opacity: 0.5;
-      animation: shimmerLine 3s infinite;
-    }
-    .frase-texto .cursor-blink {
-      display: inline-block;
-      width: 3px; height: 1.2em;
-      background: var(--menta);
-      margin-left: 4px;
-      vertical-align: text-bottom;
-      animation: blink 1s step-end infinite;
-    }
-    .frase-autor {
-      display: flex; 
-      align-items: center; 
-      justify-content: center;
-      gap: 16px; 
-      margin-top: 20px;
-      font-size: 18px; 
-      font-weight: 600; 
-      color: var(--texto-medio); 
-      letter-spacing: 1px;
-    }
-    .frase-autor span.line { 
-      display: inline-block; 
-      width: 40px; height: 2px; 
-      background: var(--coral); 
-      border-radius: 4px; 
-      opacity: 0.8; 
-    }
-    .frase-autor .nombre {
-      color: var(--texto-oscuro);
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--menta), var(--coral));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* ========== 10. SECCIÓN: ESTADÍSTICAS ========== */
-    .stats-section { padding: 80px 5vw; max-width: 1200px; margin: 0 auto; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px; justify-items: center; }
-    .stat-circle { text-align: center; }
-    .stat-circle svg { transform: rotate(-90deg); width: 120px; height: 120px; }
-    .stat-circle .bg { fill: none; stroke: var(--borde-sutil); stroke-width: 8; }
-    .stat-circle .progress {
-      fill: none; stroke: var(--coral); stroke-width: 8; stroke-linecap: round;
-      stroke-dasharray: 314.16; stroke-dashoffset: 314.16;
-      transition: stroke-dashoffset 1.8s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .stat-circle .progress.visible { stroke-dashoffset: var(--target); }
-    .stat-circle .number { font-size: 36px; font-weight: 900; color: var(--texto-oscuro); margin-top: -50px; display: block; }
-    .stat-circle .label { font-size: 15px; color: var(--texto-claro); font-weight: 600; margin-top: 4px; }
-
-    /* ========== 11. SECCIÓN: AUTORES ========== */
-    .autores-section { padding: 80px 5vw 100px; max-width: 1280px; margin: 0 auto; }
-    .section-title { font-size: 42px; font-weight: 800; color: var(--texto-oscuro); letter-spacing: -1px; text-align: center; margin-bottom: 16px; }
-    .section-subtitle { text-align: center; max-width: 560px; margin: 0 auto 40px; color: var(--texto-claro); font-size: 17px; }
-    
-    .cover-flow { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; perspective: 1200px; padding: 20px 0; }
-    .autor-cover {
-      flex: 0 0 220px;
-      background: var(--bg-principal);
-      border-radius: 24px;
-      box-shadow: var(--sombra-suave);
-      border: 1px solid var(--borde-sutil);
-      transition: box-shadow 0.3s, transform 0.3s;
-      position: relative;
-      cursor: pointer;
-      overflow: hidden;
-      min-height: 200px;
-    }
-    .autor-cover .card-inner {
-      padding: 28px 20px 24px;
-      text-align: center;
-      transition: transform 0.3s, opacity 0.3s;
-      height: 100%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
-    .autor-cover .card-overlay {
-      position: absolute; inset: 0;
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 24px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-    }
-    .autor-cover:hover, .autor-cover:focus-within { box-shadow: var(--sombra-fuerte); }
-    .autor-cover:hover .card-overlay, .autor-cover:focus-within .card-overlay { opacity: 1; pointer-events: auto; }
-    .autor-cover:hover .card-inner, .autor-cover:focus-within .card-inner { transform: scale(0.95); opacity: 0.1; }
-    
-    .card-overlay p { color: var(--texto-medio); font-size: 14px; line-height: 1.6; margin-bottom: 16px; text-align: center; font-weight: 500; }
-    .card-overlay .btn-overlay { background: var(--menta); color: var(--bg-principal); padding: 8px 24px; border-radius: 30px; font-weight: 700; font-size: 13px; transition: 0.25s; text-decoration: none; }
-    .card-overlay .btn-overlay:hover, .card-overlay .btn-overlay:focus-visible { transform: scale(1.05); background: var(--texto-oscuro); }
-    
-    .autor-cover .emoji { font-size: 48px; margin-bottom: 12px; display: block; animation: floatEmoji 3s infinite alternate ease-in-out; }
-    .autor-cover h4 { font-size: 18px; font-weight: 700; color: var(--texto-oscuro); margin-bottom: 4px; }
-    .autor-cover .seccion { font-size: 12px; font-weight: 700; color: var(--menta); text-transform: uppercase; letter-spacing: 0.5px; }
-
-    /* ========== 12. SECCIÓN: CONVERSATORIOS ========== */
-    .timeline-section {
-      padding: 80px 5vw 100px;
-      background: var(--bg-secundario);
-      clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
-      margin: -20px 0;
-    }
-    .timeline-section .section-title, .timeline-section .section-subtitle { color: var(--texto-oscuro); }
-    .timeline-section .section-subtitle { color: var(--texto-claro); }
-    
-    .timeline { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; position: relative; }
-    .timeline::before { content: ''; position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: var(--borde-sutil); }
-    
-    .tl-item {
-      display: flex; gap: 28px; align-items: center;
-      background: var(--bg-principal);
-      border-radius: 20px;
-      padding: 16px 20px 16px 16px;
-      margin-left: 20px;
-      border: 1px solid var(--borde-sutil);
-      box-shadow: var(--sombra-suave);
-      transition: 0.3s;
-    }
-    .tl-item:hover { transform: translateX(10px); border-color: rgba(16, 185, 129, 0.3); box-shadow: var(--sombra-fuerte); }
-    .tl-item .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--menta); flex-shrink: 0; box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); margin-left: -44px; }
-    
-    .tl-item.inactive .dot { background: var(--texto-claro); box-shadow: none; }
-    .tl-item.inactive .day, .tl-item.inactive .tl-info h4, .tl-item.inactive .tl-info p { color: var(--texto-claro); }
-    
-    .tl-item .tl-date { min-width: 80px; text-align: center; }
-    .tl-item .tl-date .day { font-size: 28px; font-weight: 800; color: var(--menta); line-height: 1; }
-    .tl-item .tl-date .month { font-size: 12px; font-weight: 700; color: var(--texto-claro); text-transform: uppercase; }
-    
-    .tl-item .tl-info { flex: 1; color: var(--texto-oscuro); }
-    .tl-item .tl-info h4 { font-size: 18px; font-weight: 700; }
-    .tl-item .tl-info p { font-size: 14px; color: var(--texto-medio); }
-    .tl-item .tl-action { flex-shrink: 0; }
-    
-    .btn-tl { background: var(--menta); color: var(--bg-principal); padding: 8px 22px; border-radius: 30px; font-weight: 700; font-size: 13px; transition: 0.25s; display: inline-block; text-decoration: none; }
-    .btn-tl:hover, .btn-tl:focus-visible { transform: scale(1.05); background: var(--texto-oscuro); }
-    .btn-tl.disabled { background: var(--bg-secundario); color: var(--texto-claro); border: 1px solid var(--borde-sutil); pointer-events: none; }
-
-    /* ========== 13. SECCIÓN: CTA ========== */
-    .cta-section { padding: 60px 5vw 80px; max-width: 1000px; margin: 0 auto; }
-    .cta-card {
-      background: var(--bg-principal);
-      border-radius: 40px;
-      padding: 60px 40px;
-      text-align: center;
-      border: 1px solid var(--borde-sutil);
-      box-shadow: var(--sombra-fuerte);
-      position: relative;
-      overflow: hidden;
-    }
-    .cta-card::before {
-      content: '✨';
-      position: absolute;
-      font-size: 200px;
-      right: -40px; bottom: -60px;
-      opacity: 0.05;
-      animation: rotateStar 10s infinite ease-in-out;
-    }
-    .cta-card h2 { font-size: 38px; font-weight: 800; color: var(--texto-oscuro); margin-bottom: 12px; }
-    .cta-card p { color: var(--texto-medio); font-size: 17px; max-width: 500px; margin: 0 auto 32px; position: relative; }
-    .cta-card .btn-primary { background: var(--menta); color: var(--bg-principal); box-shadow: 0 10px 30px rgba(16,185,129,0.25); position: relative; }
-    .cta-card .btn-primary:hover, .cta-card .btn-primary:focus-visible { background: #059669; }
-
-    /* ========== 14. FOOTER ========== */
-    footer { background: var(--bg-secundario); color: var(--texto-oscuro); text-align: center; padding: 48px 5vw 32px; border-top: 1px solid var(--borde-sutil); }
-    footer .footer-brand { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-    footer p { color: var(--texto-claro); font-size: 14px; }
-    footer .social-links { display: flex; justify-content: center; gap: 24px; margin: 20px 0 12px; font-size: 24px; }
-    footer .social-links a { transition: 0.25s; display: inline-block; opacity: 0.7; text-decoration: none; }
-    footer .social-links a:hover, footer .social-links a:focus-visible { opacity: 1; transform: translateY(-4px) scale(1.2); }
-
-    /* ========== 15. RESPONSIVE ========== */
-    @media (max-width: 768px) {
-      nav ul { flex-wrap: wrap; justify-content: center; gap: 12px; }
-      .hero h1 { font-size: 40px; letter-spacing: -1px; }
-      .frase-contenedor { padding: 30px 20px; border-radius: 28px; }
-      .frase-texto { font-size: 20px; }
-      .frase-contenedor .comillas { font-size: 50px; }
-      .stats-grid { gap: 24px; }
-      .cover-flow { gap: 16px; }
-      .autor-cover { flex: 0 0 160px; }
-      .tl-item { flex-wrap: wrap; gap: 12px; }
-      .tl-item .tl-date { min-width: 60px; }
-      .timeline::before { left: 16px; }
-      .tl-item .dot { margin-left: -36px; }
-      .cta-card { padding: 40px 20px; }
-      .cta-card h2 { font-size: 28px; }
-    }
-    @media (max-width: 480px) {
-      .hero h1 { font-size: 32px; }
-      .frase-texto { font-size: 16px; }
-      .autor-cover { flex: 0 0 100%; max-width: 260px; }
-      .cover-flow { justify-content: center; }
-      .btn-primary, .btn-secondary, .btn-pdf { width: 100%; text-align: center; }
-      .hero-actions { flex-direction: column; width: 100%; padding: 0 10px; }
-      .frase-fullscreen { min-height: 80vh; padding: 40px 5vw; }
-    }
-  </style>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="09100089-53be-41a1-856c-a155f40b9e22"></script>
 </head>
-<body class="no-js">
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-  <a href="#main-content" class="skip-link">Saltar al contenido</a>
-  <div id="three-canvas" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <div class="palette-bar" aria-hidden="true">
+      <span class="bar-coral"></span>
+      <span class="bar-blue"></span>
+      <span class="bar-navy"></span>
+      <span class="bar-red"></span>
+    </div>
 
-  <div class="main-wrap">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Jornada de Psicología, ir al inicio">
+        <img
+          class="brand-logo"
+          src="assets/img/logo-mark.webp"
+          alt="Emblema de la Jornada de Psicología"
+          width="46"
+          height="46"
+        />
+        <span class="brand-text">
+          <strong>Jornada de Psicología</strong>
+          <small>SOCCEUS · Sección Psicología</small>
+        </span>
+      </a>
 
-    <nav id="navbar" aria-label="Navegación principal">
-      <a href="#" class="logo" aria-label="SOCCEUS Psicología, volver al inicio">SOCCEUS<span class="punto">·</span><span>Psicología</span></a>
-      <ul>
-        <li><a href="#autores">Publicable</a></li>
-        <li><a href="#conversatorios">Conversatorios</a></li>
-        <li><a href="https://www.instagram.com/jornada.de.psicologia" target="_blank" rel="noopener noreferrer" class="btn-ig">Instagram</a></li>
-      </ul>
-    </nav>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#publicable">Publicable</a>
+        <a href="#galeria">Actividades</a>
+        <a href="inscripciones.html">Inscripciones</a>
+        <a href="meditaciones.html">Meditaciones</a>
+        <a href="pomodoro.html">Pomodoro</a>
+        <a href="juegos.html">Minijuegos</a>
+        <a href="nosotros.html">Quiénes somos</a>
+      </nav>
 
-    <main id="main-content">
-      
-      <!-- HERO -->
-      <header class="hero">
-        <span class="badge">Sociedad Científica Cordobesa de Estudiantes de la Salud</span>
-        <h1><span class="highlight">Experiencias</span> que enseñan</h1>
-        <p class="sub-hero">Tu lugar, tu espacio, donde constuiras tu identidad profesional.</p>
-        <div class="hero-actions">
-          <a href="#frase" class="btn-primary">Publicable (El diario de nuestra carrera) 📖</a>
-          <a href="#conversatorios" class="btn-secondary">Ver agenda 🗓️</a>
-        </div>
-      </header>
+      <div class="header-actions">
+        <a
+          class="ig-pill"
+          href="https://www.instagram.com/jornada.de.psicologia/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Seguir a @jornada.de.psicologia en Instagram"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@jornada.de.psicologia</span>
+        </a>
 
-      <!-- FRASE -->
-      <section class="frase-fullscreen" id="frase" aria-labelledby="frase-autor">
-        <div class="frase-contenedor">
-          <div class="comillas" aria-hidden="true">“</div>
-          <p class="frase-texto" id="typewriter">
-            <span class="sr-only">Esta edición del publicable nace un poco de ese mismo asombro. Con la intención de mostrar que la Psicología también puede estar en lugares inesperados y que existen muchas formas de encontrarla o pensarla. A lo largo de estas páginas, van a encontrarse con distintas voces y temas. Te invito a recorrerla con curiosidad, dejándote interpelar por aquello que cada uno de nosotros como escritores de esta edición tenemos para aportar. Porque esta revista no es solo un espacio para compartir lo que aprendemos, sino también una instancia de aprendizaje, encuentro, una oportunidad para poner en movimiento lo que estudiamos, compartir nuestras miradas y seguir construyendo, entre todos, nuestra propia forma de hacer Psicología.</span>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Navegación móvil">
+        <a href="#publicable">Diario Publicable (7 ediciones)</a>
+        <a href="#galeria">Actividades, Galería y Videos</a>
+        <a href="inscripciones.html">Inscripciones</a>
+        <a href="meditaciones.html">Meditaciones guiadas</a>
+        <a href="pomodoro.html">Pomodoro de estudio</a>
+        <a href="juegos.html">Minijuegos cognitivos</a>
+        <a href="nosotros.html">Quiénes somos</a>
+        <a
+          href="https://www.instagram.com/jornada.de.psicologia/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram @jornada.de.psicologia
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO EDITORIAL -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <div class="hero-emblem-row">
+            <img
+              class="hero-logo"
+              src="assets/img/logo-mark.webp"
+              alt="Logo oficial del proyecto Jornada de Psicología"
+              width="68"
+              height="68"
+            />
+            <span class="hero-edition-note">7 ediciones publicadas · Archivo 2026 &amp; Ciclo 2027</span>
+          </div>
+
+          <h1>Jornada de Psicología</h1>
+          <p class="hero-lead">
+            Espacio estudiantil independiente impulsado junto a <strong>SOCCEUS · Sección Psicología</strong>. Descubrí las siete ediciones de nuestro diario <strong>Publicable</strong>, explorá las últimas actividades en fotos y videos, conocé a quienes integran el equipo y preparate para el ciclo 2027 bajo el lema <strong>«Gloria y Honor»</strong>.
           </p>
-          <div class="frase-autor" id="frase-autor">
-            <span class="line" aria-hidden="true"></span>
-            <span class="nombre">Jayat,D.</span>
-            <span class="line" aria-hidden="true"></span>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#publicable">
+              <span>Leer Publicable</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a class="btn btn-red" href="inscripciones.html">Inscripciones 2027</a>
+          </div>
+
+          <dl class="hero-facts" aria-label="Datos del encuentro y del diario">
+            <div>
+              <dt>Diario Publicable</dt>
+              <dd>7 ediciones · 32 notas</dd>
+            </div>
+            <div>
+              <dt>Edición 2026</dt>
+              <dd>278 inscriptos · 3 mesas</dd>
+            </div>
+            <div>
+              <dt>Sede de actividades</dt>
+              <dd>Espacio Osvaldo Pol</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-media" data-reveal>
+          <div class="hero-frame">
+            <img
+              src="assets/img/equipo-principal.webp"
+              alt="Auditorio del Espacio Osvaldo Pol durante la apertura de la Jornada de Psicología 2026"
+              width="1600"
+              height="1067"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption class="hero-caption">
+            <span>Edición 2026 · Espacio Osvaldo Pol</span>
+            <span>Más de 200 asistentes presenciales</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: PUBLICABLE (7 EDICIONES Y SECCIONES) -->
+    <section class="section section-publicable" id="publicable">
+      <div class="container">
+        <div class="publicable-header" data-reveal>
+          <div class="publicable-title-group">
+            <img
+              class="publicable-seal"
+              src="assets/img/logo-mark.webp"
+              alt="Sello Publicable"
+              width="52"
+              height="52"
+            />
+            <div>
+              <h2>Publicable · El Diario de Nuestra Carrera</h2>
+              <p>
+                «Bitácora clínica, alma de revista»: publicación estudiantil quincenal con siete ediciones publicadas, sus tapas ilustradas, personajes de portada y seis secciones donde circulan voces, crónicas, debates y entrevistas.
+              </p>
+            </div>
+          </div>
+
+          <div class="publicable-counter" aria-live="polite" id="publicable-counter">
+            <!-- Actualizado dinámicamente -->
           </div>
         </div>
-      </section>
 
-      <!-- ESTADÍSTICAS -->
-      <section class="stats-section" aria-label="Estadísticas de la comunidad">
-        <div class="stats-grid">
-          <article class="stat-circle reveal">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle class="bg" cx="60" cy="60" r="50" />
-              <circle class="progress" id="progress1" cx="60" cy="60" r="50" style="--target: 251.3;" />
-            </svg>
-            <span class="number" data-target="5">50</span>
-            <div class="label">Ediciones Publicable</div>
-          </article>
-          <article class="stat-circle reveal">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle class="bg" cx="60" cy="60" r="50" />
-              <circle class="progress" id="progress2" cx="60" cy="60" r="50" style="--target: 235.6;" />
-            </svg>
-            <span class="number" data-target="6">60</span>
-            <div class="label">Conversatorios</div>
-          </article>
-          <article class="stat-circle reveal">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle class="bg" cx="60" cy="60" r="50" />
-              <circle class="progress" id="progress3" cx="60" cy="60" r="50" style="--target: 15.7;" />
-            </svg>
-            <span class="number" data-target="350">0</span>
-            <div class="label">Estudiantes activos</div>
-          </article>
-          <article class="stat-circle reveal">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle class="bg" cx="60" cy="60" r="50" />
-              <circle class="progress" id="progress4" cx="60" cy="60" r="50" style="--target: 219.9;" />
-            </svg>
-            <span class="number" data-target="20">0</span>
-            <div class="label">Autores</div>
-          </article>
+        <!-- Escaparate de las 7 Portadas y Personajes -->
+        <div class="covers-strip" id="publicable-portadas" aria-label="Tapas de las siete ediciones de Publicable">
+          <!-- Renderizado desde app.js + data/articulos.js -->
         </div>
-      </section>
 
-      <!-- AUTORES -->
-      <section class="autores-section" id="autores">
-        <h2 class="section-title reveal">📚 Publicable · 7º Edición</h2>
-        <p class="section-subtitle reveal">El diario estudiantil que refleja nuestras voces. Cada autor abre una ventana a su experiencia.</p>
-        
-        <!-- ============================================== -->
-        <!-- BOTÓN VERSIÓN PDF INICIO -->
-        <!-- ============================================== -->
-        <div class="reveal" style="text-align: center; margin-bottom: 48px;">
-          <a href="https://drive.google.com/file/d/1GYpumt65Iu1J3C-YQqLmQjWjwa8A_eyr/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-pdf">
-            Acceder a la version PDF 📥
-          </a>
+        <!-- Selector de Ediciones (1ª a 7ª) -->
+        <div class="editions-nav" role="tablist" aria-label="Ediciones de Publicable" id="edition-tabs">
+          <!-- Renderizado desde app.js + data/articulos.js -->
         </div>
-        <!-- ============================================== -->
-        <!-- BOTÓN VERSIÓN PDF FIN -->
-        <!-- ============================================== -->
 
-        <div class="cover-flow">
-          <article class="autor-cover reveal-scale" data-tilt>
-            <div class="card-inner">
-              <span class="emoji" aria-hidden="true">🛋️</span>
-              <h4>Diván Abierto</h4>
-              <span class="seccion">Bianca Cirami</span>
-            </div>
-            <div class="card-overlay">
-              <p>Reflexiones sobre la cursada desde el primer año.</p>
-              <a href="https://cloud.umami.is/q/6oeYBPlRR" target="_blank" rel="noopener noreferrer" class="btn-overlay">Leer sección →</a>
-            </div>
-          </article>
-          
-          <article class="autor-cover reveal-scale" data-tilt>
-            <div class="card-inner">
-              <span class="emoji" aria-hidden="true">💡</span>
-              <h4>Clínica de Ideas</h4>
-              <span class="seccion">Sala Florencia</span>
-            </div>
-            <div class="card-overlay">
-              <p>Ensayos sobre teorías.</p>
-              <a href="https://cloud.umami.is/q/CaiD3KOfB" target="_blank" rel="noopener noreferrer" class="btn-overlay">Leer sección →</a>
-            </div>
-          </article>
-          
-          <article class="autor-cover reveal-scale" data-tilt>
-            <div class="card-inner">
-              <span class="emoji" aria-hidden="true">🧩</span>
-              <h4>Parcial de Vida</h4>
-              <span class="seccion">Milagros Maccarone</span>
-            </div>
-            <div class="card-overlay">
-              <p>Crónicas personales que conectan la teoría con lo cotidiano.</p>
-              <a href="https://cloud.umami.is/q/A6FRuAVcL" target="_blank" rel="noopener noreferrer" class="btn-overlay">Leer sección →</a>
-            </div>
-          </article>
-          
-          <article class="autor-cover reveal-scale" data-tilt>
-            <div class="card-inner">
-              <span class="emoji" aria-hidden="true">🎤</span>
-              <h4>Voces de Cátedra</h4>
-              <span class="seccion">Cecilia Petit</span>
-            </div>
-            <div class="card-overlay">
-              <p>Entrevistas y miradas desde distintas materias.</p>
-              <a href="https://cloud.umami.is/q/v2Q7xpViy" target="_blank" rel="noopener noreferrer" class="btn-overlay">Leer sección →</a>
-            </div>
-          </article>
+        <!-- Ficha resumen de la edición seleccionada -->
+        <div class="edition-banner" id="edition-banner" aria-live="polite">
+          <!-- Renderizado desde app.js -->
         </div>
-      </section>
 
-
-      <!-- CTA FINAL -->
-      <section class="cta-section">
-        <div class="cta-card reveal">
-          <h2>¿Te sumás a la comunidad?</h2>
-          <p>Seguinos en Instagram y enterate de todo lo que pasa en el mural de experiencias.</p>
-          <a href="https://www.instagram.com/jornada.de.psicologia" target="_blank" rel="noopener noreferrer" class="btn-primary">@jornada.de.psicologia</a>
+        <!-- Filtro por Secciones fijas del diario -->
+        <div class="sections-filter-bar">
+          <span class="filter-label">Secciones del diario:</span>
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar por sección de Publicable" id="section-tabs">
+            <!-- Renderizado desde app.js -->
+          </div>
         </div>
-      </section>
 
-    </main>
-
-    <!-- FOOTER -->
-    <footer>
-      <div class="footer-brand">SOCCEUS · Sección Psicología</div>
-      <p>Equipo organizador · Estudiantes de Psicología</p>
-      <div class="social-links">
-        <a href="https://www.instagram.com/jornada.de.psicologia" target="_blank" rel="noopener noreferrer" aria-label="Ir a Instagram">📸</a>
+        <!-- Grid de artículos de Publicable -->
+        <div class="diario-layout" id="diario-list" aria-live="polite">
+          <!-- Renderizado dinámicamente desde data/articulos.js -->
+        </div>
       </div>
-      <p style="font-size:12px; margin-top:16px;">Hecho con lágrimas y sudor de pachin</p>
-    </footer>
+    </section>
 
+    <!-- SECCIÓN 2: GALERÍA + VIDEOS YOUTUBE SHORTS + PUBLICACIÓN LINKEDIN -->
+    <section class="section section-galeria" id="galeria">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head-copy">
+            <h2>Últimas Actividades en Imágenes</h2>
+            <p>
+              Momentos del encuentro presencial: mesas de debate, charlas breves y el trabajo detrás de escena del equipo organizador.
+            </p>
+          </div>
+
+          <div class="galeria-controls">
+            <div class="filter-tabs" role="tablist" aria-label="Filtrar galería por categoría">
+              <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-gallery="todas">
+                Todas
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-gallery="charlas">
+                Charlas y Auditorio
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-gallery="equipo">
+                Equipo Organizador
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-gallery="comunidad">
+                Comunidad y Público
+              </button>
+            </div>
+
+            <a
+              class="btn btn-secondary btn-sm"
+              href="https://photos.app.goo.gl/3xfp8tFhZFCgQs5u6"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Álbum completo</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="galeria-grid" id="galeria-grid">
+          <!-- Renderizado dinámicamente desde data/galeria.js -->
+        </div>
+
+        <div class="galeria-more-wrap" id="galeria-more-wrap" hidden>
+          <button class="btn btn-secondary" type="button" id="galeria-more-btn">
+            Ver las 26 fotografías seleccionadas
+          </button>
+        </div>
+
+        <!-- BLOQUE AUDIOVISUAL Y PUBLICACIONES EN REDES -->
+        <div class="media-hub" id="redes" data-reveal>
+          <div class="media-hub-head">
+            <h3>Semana del Cuidado 2026 &amp; Publicaciones</h3>
+            <p>Material audiovisual en formato corto y publicaciones destacadas del proyecto para seguir reflexionando más allá del aula.</p>
+          </div>
+
+          <div class="media-hub-grid">
+            <article class="short-card">
+              <div class="short-frame">
+                <button
+                  class="short-poster-btn"
+                  type="button"
+                  data-youtube-id="JMkuvS_DckA"
+                  data-youtube-title="Una nota no te define - Semana del Cuidado 2026"
+                  aria-label="Reproducir video Una nota no te define - Semana del Cuidado 2026"
+                >
+                  <img
+                    class="short-poster-img"
+                    src="assets/img/short-nota.webp"
+                    alt="Portada del video Una nota no te define - Semana del Cuidado 2026"
+                    loading="lazy"
+                    width="900"
+                    height="1600"
+                  />
+                  <span class="short-badge-top">YouTube Shorts · @jornada.de.psicologia</span>
+                  <span class="short-play-badge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <div class="short-info">
+                <h4>Una nota no te define · Semana del Cuidado 2026</h4>
+                <a href="https://youtube.com/shorts/JMkuvS_DckA" target="_blank" rel="noopener noreferrer">
+                  Ver en YouTube Shorts
+                </a>
+              </div>
+            </article>
+
+            <article class="short-card">
+              <div class="short-frame">
+                <button
+                  class="short-poster-btn"
+                  type="button"
+                  data-youtube-id="KOtWO5dMELQ"
+                  data-youtube-title="Descansar también es parte del proceso - Semana del Cuidado 2026"
+                  aria-label="Reproducir video Descansar también es parte del proceso - Semana del Cuidado 2026"
+                >
+                  <img
+                    class="short-poster-img"
+                    src="assets/img/short-descansar.webp"
+                    alt="Portada del video Descansar también es parte del proceso - Semana del Cuidado 2026"
+                    loading="lazy"
+                    width="1080"
+                    height="1920"
+                  />
+                  <span class="short-badge-top">YouTube Shorts · @jornada.de.psicologia</span>
+                  <span class="short-play-badge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <div class="short-info">
+                <h4>Descansar también es parte del proceso · Semana del Cuidado 2026</h4>
+                <a href="https://youtube.com/shorts/KOtWO5dMELQ" target="_blank" rel="noopener noreferrer">
+                  Ver en YouTube Shorts
+                </a>
+              </div>
+            </article>
+
+            <aside class="linkedin-card">
+              <div class="linkedin-card-top">
+                <img
+                  src="assets/img/logo-mark.webp"
+                  alt="Emblema Jornada de Psicología"
+                  width="48"
+                  height="48"
+                />
+                <span class="linkedin-badge">Publicación en LinkedIn</span>
+              </div>
+
+              <h4>Seguí nuestras publicaciones institucionales y novedades en LinkedIn</h4>
+              <p>
+                Compartimos crónicas, aprendizajes de la organización estudiantil, articulaciones académicas y repercusiones de la Jornada de Psicología y de cada edición de <strong>Publicable</strong>.
+              </p>
+
+              <div class="linkedin-preview-photo">
+                <img
+                  src="assets/img/equipo-05.webp"
+                  alt="Equipo organizador de la Jornada de Psicología"
+                  loading="lazy"
+                />
+              </div>
+
+              <a
+                class="btn btn-blue"
+                href="https://lnkd.in/p/dwsSfVCA"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Ver publicación en LinkedIn</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <div class="footer-logo-badge">
+          <img
+            src="assets/img/logo.webp"
+            alt="Logo Jornada de Psicología"
+            width="48"
+            height="48"
+            loading="lazy"
+          />
+        </div>
+        <div class="footer-brand">
+          <strong>Jornada de Psicología · Diario Publicable</strong>
+          <p>Sitio independiente de la comunidad estudiantil · SOCCEUS Sección Psicología · Espacio Osvaldo Pol</p>
+        </div>
+      </div>
+
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="#publicable">Publicable</a>
+        <a href="#galeria">Actividades</a>
+        <a href="inscripciones.html">Inscripciones</a>
+        <a href="meditaciones.html">Meditaciones</a>
+        <a href="pomodoro.html">Pomodoro</a>
+        <a href="juegos.html">Minijuegos</a>
+        <a href="nosotros.html">Quiénes somos</a>
+        <a href="https://www.instagram.com/jornada.de.psicologia/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://lnkd.in/p/dwsSfVCA" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- LECTOR EDITORIAL DE ARTÍCULOS (DRAWER) -->
+  <div class="reader-backdrop" id="article-reader" hidden aria-hidden="true">
+    <div
+      class="reader-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reader-title"
+    >
+      <div class="reader-progress" id="reader-progress" aria-hidden="true"></div>
+      <div class="reader-topbar">
+        <div class="reader-badges">
+          <span class="reader-edition" id="reader-edition"></span>
+          <span class="reader-section-badge" id="reader-section"></span>
+        </div>
+        <span class="reader-print-brand" aria-hidden="true">Publicable · Jornada de Psicología</span>
+        <button class="icon-close" type="button" id="reader-close" aria-label="Cerrar artículo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <article class="reader-body" id="reader-scroll">
+        <h2 id="reader-title"></h2>
+        <div class="reader-author-card">
+          <img id="reader-author-photo" src="assets/img/autores/veron.webp" alt="Retrato de quien redactó el artículo" width="52" height="52" />
+          <div class="reader-author-info">
+            <strong id="reader-author-name"></strong>
+            <span class="reader-meta" id="reader-meta"></span>
+          </div>
+          <img class="reader-character-badge" id="reader-character-img" src="assets/img/personajes/personaje-ed1.webp" alt="Personaje de la edición" width="48" height="48" />
+        </div>
+        <p class="reader-lead" id="reader-lead"></p>
+        <figure class="reader-figure" id="reader-figure">
+          <img id="reader-img" src="assets/img/equipo-principal.webp" alt="Ilustración del artículo" />
+        </figure>
+        <div class="reader-content" id="reader-content"></div>
+
+        <div class="reader-actions">
+          <button class="btn btn-primary" type="button" id="reader-pdf-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="reader-pdf-label">Guardar / Imprimir artículo en PDF</span>
+          </button>
+        </div>
+        <footer class="reader-print-footer" aria-hidden="true">
+          Publicable · El Diario de Nuestra Carrera — Jornada de Psicología · SOCCEUS
+        </footer>
+      </article>
+    </div>
   </div>
 
-  <script>
-    // Variables globales
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isSmallScreen = window.innerWidth < 640;
-    const isTouch = window.matchMedia('(hover: hover)').matches === false;
+  <!-- LIGHTBOX DE GALERÍA -->
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de fotografía">
+    <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Cerrar visor">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="Foto anterior">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <figure class="lightbox-stage">
+      <img id="lightbox-img" src="assets/img/equipo-principal.webp" alt="Fotografía ampliada de la Jornada de Psicología" />
+      <figcaption>
+        <strong id="lightbox-title"></strong>
+        <span id="lightbox-desc"></span>
+        <small id="lightbox-count"></small>
+      </figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="Siguiente foto">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
 
-    // 1. INICIALIZAR THREE.JS
-    function initThreeJS() {
-      const canvasContainer = document.getElementById('three-canvas');
-      if (typeof THREE === 'undefined' || !canvasContainer || prefersReducedMotion) return;
+  <!-- NOTIFICACIÓN / TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-      camera.position.set(0, 2, 12);
-      camera.lookAt(0, 0, 0);
-
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      canvasContainer.appendChild(renderer.domElement);
-
-      // Figuras
-      const knotMaterial = new THREE.MeshPhysicalMaterial({
-        color: 0x10B981, metalness: 0.2, roughness: 0.1,
-        clearcoat: 0.8, clearcoatRoughness: 0.2, transparent: true, opacity: 0.6,
-      });
-      const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.2, 0.4, 128, 16), knotMaterial);
-      scene.add(knot);
-
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(1.8, 0.03, 32, 64),
-        new THREE.MeshBasicMaterial({ color: 0xF43F5E, transparent: true, opacity: 0.4 })
-      );
-      ring.rotation.x = Math.PI / 2;
-      scene.add(ring);
-
-      // Luces
-      scene.add(new THREE.AmbientLight(0xffffff, 1));
-      const dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
-      dirLight.position.set(5, 5, 5);
-      scene.add(dirLight);
-
-      // Partículas
-      const particlesCount = isSmallScreen ? 350 : 1000;
-      const positions = new Float32Array(particlesCount * 3);
-      const colors = new Float32Array(particlesCount * 3);
-      const colorAzulOscuro = new THREE.Color(0x0F172A);
-      const colorCoral = new THREE.Color(0xF43F5E);
-
-      for (let i = 0; i < particlesCount; i++) {
-        const radius = 6 + Math.random() * 8;
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos((Math.random() * 2) - 1);
-        positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-        positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta) * 0.6;
-        positions[i * 3 + 2] = radius * Math.cos(phi);
-        const color = Math.random() > 0.5 ? colorCoral : colorAzulOscuro;
-        colors[i * 3] = color.r; colors[i * 3 + 1] = color.g; colors[i * 3 + 2] = color.b;
-      }
-
-      const particlesGeo = new THREE.BufferGeometry();
-      particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      particlesGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-      const particles = new THREE.Points(particlesGeo, new THREE.PointsMaterial({
-        size: 0.08, vertexColors: true, transparent: true, opacity: 0.7, sizeAttenuation: true,
-      }));
-      scene.add(particles);
-
-      // Interacción
-      let mouseX = 0, mouseY = 0;
-      document.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-      }, { passive: true });
-
-      // Animación Loop
-      let time = 0;
-      let isPaused = false;
-      document.addEventListener('visibilitychange', () => { isPaused = document.hidden; });
-
-      function animate() {
-        requestAnimationFrame(animate);
-        if (isPaused) return;
-        
-        time += 0.002;
-        knot.rotation.x += 0.003; knot.rotation.y += 0.005; knot.rotation.z += 0.002;
-        ring.rotation.z += 0.002; ring.rotation.x += 0.001;
-        
-        particles.rotation.y += 0.0005;
-        particles.rotation.x = Math.sin(time * 0.1) * 0.02;
-        
-        const scale = 1 + Math.sin(time * 2) * 0.02;
-        knot.scale.set(scale, scale, scale);
-        
-        camera.position.x += (Math.sin(mouseX * 0.5) * 2 - camera.position.x) * 0.05;
-        camera.position.y += (2 + mouseY * 1.2 - camera.position.y) * 0.05;
-        camera.lookAt(0, 0, 0);
-        
-        renderer.render(scene, camera);
-      }
-      animate();
-
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      }, { passive: true });
-    }
-
-    // 2. EFECTO TYPEWRITER
-    function initTypewriter() {
-      const typeWriterContainer = document.getElementById('typewriter');
-      if (!typeWriterContainer) return;
-
-      if (prefersReducedMotion) {
-        typeWriterContainer.querySelector('.sr-only')?.classList.remove('sr-only');
-        return;
-      }
-
-      typeWriterContainer.setAttribute('aria-hidden', 'true');
-      const visualLayer = document.createElement('span');
-      typeWriterContainer.appendChild(visualLayer);
-
-      const textArray = [
-        { text: "Esta edición del publicable nace un poco de ese mismo asombro. " },
-        { text: "Con la intención de mostrar que la Psicología también puede estar en lugares inesperados ", bold: true },
-        { text: "y que existen muchas formas de encontrarla o pensarla. A lo largo de estas páginas, van a encontrarse con distintas voces y temas. " },
-        { text: "Te invito a recorrerla con curiosidad, dejándote interpelar por aquello que cada uno de nosotros como escritores de esta edición tenemos para aportar. ", bold: true },
-        { text: "Porque esta revista no es solo un espacio para compartir lo que aprendemos, sino también una instancia de aprendizaje, encuentro, una oportunidad para poner en movimiento lo que estudiamos, compartir nuestras miradas y seguir construyendo, entre todos, nuestra propia forma de hacer Psicología." }
-      ];
-
-      const words = [];
-      textArray.forEach(segment => {
-        segment.text.split(' ').forEach(word => {
-          if (word.trim() === '') return;
-          words.push({ text: word, bold: segment.bold });
-        });
-      });
-
-      let index = 0;
-      function renderNextWord() {
-        if (index < words.length) {
-          const span = document.createElement('span');
-          span.className = 'word';
-          if (words[index].bold) {
-            const strong = document.createElement('strong');
-            strong.textContent = words[index].text;
-            span.appendChild(strong);
-          } else {
-            span.textContent = words[index].text;
-          }
-          visualLayer.appendChild(span);
-          void span.offsetWidth; // Forzar reflow
-          span.classList.add('visible');
-          index++;
-          setTimeout(renderNextWord, 60);
-        } else {
-          const cursor = document.createElement('span');
-          cursor.className = 'cursor-blink';
-          visualLayer.appendChild(cursor);
-        }
-      }
-      setTimeout(renderNextWord, 500);
-    }
-
-    // 3. EFECTO TILT 3D EN TARJETAS
-    function init3DTilt() {
-      if (isTouch || prefersReducedMotion) return;
-      
-      document.querySelectorAll('.autor-cover[data-tilt]').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(1200px) rotateX(${y * -8}deg) rotateY(${x * 8}deg) translateZ(10px) scale(1.02)`;
-        }, { passive: true });
-        
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1)';
-        });
-      });
-    }
-
-    // 4. INTERSECTION OBSERVER Y NÚMEROS
-    function initObservers() {
-      function animateCounter(numElement) {
-        if (numElement.dataset.counted) return;
-        const target = parseInt(numElement.getAttribute('data-target'), 10);
-        
-        if (prefersReducedMotion) {
-          numElement.textContent = target;
-          numElement.dataset.counted = "true";
-          return;
-        }
-
-        let current = 0;
-        const inc = Math.max(1, Math.ceil(target / 45));
-        const timer = setInterval(() => {
-          current += inc;
-          if (current >= target) {
-            numElement.textContent = target;
-            numElement.dataset.counted = "true";
-            clearInterval(timer);
-          } else {
-            numElement.textContent = current;
-          }
-        }, 25);
-      }
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              if (entry.target.classList.contains('stat-circle')) {
-                const numElement = entry.target.querySelector('.number');
-                if (numElement) animateCounter(numElement);
-              }
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.15 });
-
-        document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
-      } else {
-        document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right').forEach(el => el.classList.add('visible'));
-        document.querySelectorAll('.stat-circle .number').forEach(animateCounter);
-      }
-    }
-
-    // 5. NAVEGACIÓN
-    function initNavbar() {
-      const nav = document.getElementById('navbar');
-      window.addEventListener('scroll', () => {
-        nav.classList.toggle('scrolled', window.scrollY > 60);
-      }, { passive: true });
-    }
-
-    // INICIALIZADOR PRINCIPAL
-    document.addEventListener('DOMContentLoaded', () => {
-      document.body.classList.remove('no-js');
-      
-      initTypewriter();
-      init3DTilt();
-      initObservers();
-      initNavbar();
-
-      // Carga asíncrona de Three.js
-      if (!prefersReducedMotion) {
-        const threeScript = document.createElement('script');
-        threeScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-        threeScript.onload = initThreeJS;
-        threeScript.onerror = () => console.warn('No se pudo cargar three.js; se omite el fondo 3D.');
-        document.body.appendChild(threeScript);
-      }
-    });
-  </script>
+  <script src="data/articulos.js"></script>
+  <script src="data/galeria.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
